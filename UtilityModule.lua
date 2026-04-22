@@ -155,7 +155,7 @@ do
                         if tonumber(Utility.ActualHour) ~= tonumber(Existing) then
                             local delFile = pcall(function()
                                 delfile("NotSameServers.json")
-                                AllIDs = {}
+                                Utility.AllIDs = {}
                                 table.insert(Utility.AllIDs, Utility.ActualHour)
                             end)
                         end
