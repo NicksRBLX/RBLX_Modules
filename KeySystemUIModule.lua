@@ -204,7 +204,7 @@ do
 
         CloseButton.MouseButton1Click:Connect(function()
             self.Unloaded = true;
-            local OUT = TweenService:Create(Window, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+            local OUT = TweenService:Create(Window["Canvas"], TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
                 GroupTransparency = 1,
             });
             OUT:Play()
@@ -317,7 +317,7 @@ do
             }):Play();
         end);
 
-        return {
+        return setmetatable({
             Window = Window;
             KeyField = KeyField;
             ValidateButton = ValidateButton;
@@ -325,7 +325,16 @@ do
             GetKeyButton = GetKeyButton;
             HWIDRef = HWIDRef;
             KeySysRef = KeySysRef;
-        }
+            Unload = function()
+                self.Unloaded = true;
+                local OUT = TweenService:Create(Window["Canvas"], TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+                    GroupTransparency = 1,
+                });
+                OUT:Play()
+                OUT.Completed:Wait()
+                Window:Destroy();
+            end;
+        }, {})
     end
 end
 
