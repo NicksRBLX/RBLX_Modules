@@ -34,16 +34,17 @@ do
             });
         end
 
-        local Notification = Utility:Instance("Frame", {
+        local Notification = Utility:Instance("CanvasGroup", {
+            Name = "Notification";
             Parent = NotificationGUI;
             BackgroundTransparency = 1;
             BorderPixelSize = 0;
-            Size = UDim2.fromOffset(250, 65);
+            Size = UDim2.fromOffset(260, 75);
             Utility:Instance("Frame", {
                 BackgroundColor3 = Color3.fromRGB(16, 16, 16);
                 BorderPixelSize = 0;
-                Position = UDim2.fromOffset(1.5, 0);
-                Size = UDim2.new(1, 0, 1, 0);
+                Position = UDim2.new(1.5, -5, 0, -5);
+                Size = UDim2.new(1, -10, 1, -10);
                 Utility:Instance("TextLabel", {
                     Name = "Title";
                     AnchorPoint = Vector2.new(0.5, 0);
@@ -74,10 +75,14 @@ do
             });
         });
 
-        TweenService:Create(Notification["Frame"], TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.new(0, 0, 0, 0); }):Play();
+        TweenService:Create(Notification["Frame"], TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+            Position = UDim2.new(0, 0, 0, 0);
+        }):Play();
 
         task.delay(Duration, function()
-            local OUT = TweenService:Create(Notification["Frame"], TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.In), { Position = UDim2.new(1.5, 0, 0, 0); });
+            local OUT = TweenService:Create(Notification, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+                GroupTransparency = 1;
+            });
             OUT:Play();
             OUT.Completed:Wait();
             Notification:Destroy();
@@ -90,93 +95,101 @@ do
             ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets;
             ResetOnSpawn = false;
             IgnoreGuiInset = true;
-            Utility:Instance("Frame", {
+            Utility:Instance("CanvasGroup", {
+                Name = "Canvas";
                 AnchorPoint = Vector2.new(0.5, 0.5);
-                BackgroundColor3 = Color3.fromRGB(16, 16, 16);
+                BackgroundTransparency = 1;
                 BorderPixelSize = 0;
-                Position = UDim2.fromScale(0.5, 0.5);
-                Size = UDim2.fromOffset(400, 200);
+                Position = UDim2.fromScale(0.5, -0.5);
+                Size = UDim2.fromOffset(500, 300);
                 Utility:Instance("Frame", {
-                    Name = "Form";
                     AnchorPoint = Vector2.new(0.5, 0.5);
-                    BackgroundTransparency = 1;
+                    BackgroundColor3 = Color3.fromRGB(16, 16, 16);
                     BorderPixelSize = 0;
                     Position = UDim2.fromScale(0.5, 0.5);
-                    Size = UDim2.new(1, -20, 1, -20);
+                    Size = UDim2.fromOffset(400, 200);
                     Utility:Instance("Frame", {
-                        Name = "Header";
-                        AutomaticSize = Enum.AutomaticSize.Y;
+                        Name = "Form";
+                        AnchorPoint = Vector2.new(0.5, 0.5);
                         BackgroundTransparency = 1;
                         BorderPixelSize = 0;
-                        Interactable = false;
-                        Size = UDim2.fromScale(1, 0);
-                        Utility:Instance("ImageLabel", {
-                            Name = "Icon";
+                        Position = UDim2.fromScale(0.5, 0.5);
+                        Size = UDim2.new(1, -20, 1, -20);
+                        Utility:Instance("Frame", {
+                            Name = "Header";
+                            AutomaticSize = Enum.AutomaticSize.Y;
                             BackgroundTransparency = 1;
                             BorderPixelSize = 0;
-                            Size = UDim2.fromOffset(50, 50);
-                            Image = Icon or "rbxassetid://0";
+                            Interactable = false;
+                            Size = UDim2.fromScale(1, 0);
+                            Utility:Instance("ImageLabel", {
+                                Name = "Icon";
+                                BackgroundTransparency = 1;
+                                BorderPixelSize = 0;
+                                Size = UDim2.fromOffset(50, 50);
+                                Image = Icon or "rbxassetid://0";
+                            });
+                            Utility:Instance("TextLabel", {
+                                Name = "Title";
+                                BackgroundTransparency = 1;
+                                BorderPixelSize = 0;
+                                Size = UDim2.fromOffset(0, 50);
+                                FontFace = Font.fromId(30, Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+                                Text = Title or "Key System";
+                                TextColor3 = Color3.fromRGB(255, 255, 255);
+                                TextSize = 25;
+                            });
+                            Utility:Instance("UIListLayout", {
+                                Padding = UDim.new(0, 10);
+                                FillDirection = Enum.FillDirection.Horizontal;
+                                HorizontalAlignment = Enum.HorizontalAlignment.Center;
+                                VerticalAlignment = Enum.VerticalAlignment.Center;
+                            });
                         });
-                        Utility:Instance("TextLabel", {
-                            Name = "Title";
+                        Utility:Instance("Frame", {
+                            Name = "Input";
+                            BackgroundColor3 = Color3.fromRGB(5, 5, 5);
+                            BorderPixelSize = 0;
+                            Size = UDim2.new(1, -6, 0, 44);
+                            Utility:Instance("UICorner", { CornerRadius = UDim.new(0, 8); });
+                            Utility:Instance("UIStroke", { Color = Color3.fromRGB(32, 32, 32); Thickness = 3; });
+                        });
+                        Utility:Instance("Frame", {
+                            Name = "Buttons";
                             BackgroundTransparency = 1;
                             BorderPixelSize = 0;
-                            Size = UDim2.fromOffset(0, 50);
-                            FontFace = Font.fromId(30, Enum.FontWeight.Bold, Enum.FontStyle.Normal);
-                            Text = Title or "Key System";
-                            TextColor3 = Color3.fromRGB(255, 255, 255);
-                            TextSize = 25;
+                            Size = UDim2.new(1, 0, 0, 35);
+                            Utility:Instance("UIListLayout", {
+                                Padding = UDim.new(0, 5);
+                                FillDirection = Enum.FillDirection.Horizontal;
+                                HorizontalAlignment = Enum.HorizontalAlignment.Center;
+                                VerticalAlignment = Enum.VerticalAlignment.Center;
+                            });
+                        });
+                        Utility:Instance("Frame", {
+                            Name = "Footer";
+                            BackgroundTransparency = 1;
+                            BorderPixelSize = 0;
+                            Interactable = false;
+                            Size = UDim2.new(1, 0, 0, 20);
                         });
                         Utility:Instance("UIListLayout", {
                             Padding = UDim.new(0, 10);
-                            FillDirection = Enum.FillDirection.Horizontal;
+                            FillDirection = Enum.FillDirection.Vertical;
                             HorizontalAlignment = Enum.HorizontalAlignment.Center;
                             VerticalAlignment = Enum.VerticalAlignment.Center;
                         });
                     });
-                    Utility:Instance("Frame", {
-                        Name = "Input";
-                        BackgroundColor3 = Color3.fromRGB(5, 5, 5);
-                        BorderPixelSize = 0;
-                        Size = UDim2.new(1, -6, 0, 44);
-                        Utility:Instance("UICorner", { CornerRadius = UDim.new(0, 8); });
-                        Utility:Instance("UIStroke", { Color = Color3.fromRGB(32, 32, 32); Thickness = 3; });
-                    });
-                    Utility:Instance("Frame", {
-                        Name = "Buttons";
-                        BackgroundTransparency = 1;
-                        BorderPixelSize = 0;
-                        Size = UDim2.new(1, 0, 0, 35);
-                        Utility:Instance("UIListLayout", {
-                            Padding = UDim.new(0, 5);
-                            FillDirection = Enum.FillDirection.Horizontal;
-                            HorizontalAlignment = Enum.HorizontalAlignment.Center;
-                            VerticalAlignment = Enum.VerticalAlignment.Center;
-                        });
-                    });
-                    Utility:Instance("Frame", {
-                        Name = "Footer";
-                        BackgroundTransparency = 1;
-                        BorderPixelSize = 0;
-                        Interactable = false;
-                        Size = UDim2.new(1, 0, 0, 20);
-                    });
-                    Utility:Instance("UIListLayout", {
-                        Padding = UDim.new(0, 10);
-                        FillDirection = Enum.FillDirection.Vertical;
-                        HorizontalAlignment = Enum.HorizontalAlignment.Center;
-                        VerticalAlignment = Enum.VerticalAlignment.Center;
-                    });
+                    Utility:Instance("UICorner", { CornerRadius = UDim.new(0, 8); });
+                    Utility:Instance("UIStroke", { Color = Color3.fromRGB(32, 32, 32); Thickness = 4; });
                 });
-                Utility:Instance("UICorner", { CornerRadius = UDim.new(0, 8); });
                 Utility:Instance("UIScale", { Scale = 1; });
-                Utility:Instance("UIStroke", { Color = Color3.fromRGB(32, 32, 32); Thickness = 4; });
-            })
+            });
         });
 
         local CloseButton = Utility:Instance("TextButton", {
             Name = "CloseBtn";
-            Parent = Window["Frame"];
+            Parent = Window["Canvas"]["Frame"];
             AnchorPoint = Vector2.new(1, 0);
             BackgroundTransparency = 1;
             BorderPixelSize = 0;
@@ -190,13 +203,18 @@ do
         });
 
         CloseButton.MouseButton1Click:Connect(function()
-            Window:Destroy();
             self.Unloaded = true;
+            local OUT = TweenService:Create(Window, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+                GroupTransparency = 1,
+            });
+            OUT:Play()
+            OUT.Completed:Wait()
+            Window:Destroy();
         end);
 
         local KeyField = Utility:Instance("TextBox", {
             Name = "KeyField";
-            Parent = Window["Frame"]["Form"]["Input"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Input"];
             BackgroundTransparency = 1;
             BorderPixelSize = 0;
             Size = UDim2.fromScale(0.9, 1);
@@ -217,7 +235,7 @@ do
 
         local ValidateButton = Utility:Instance("TextButton", {
             Name = "ValidateBtn";
-            Parent = Window["Frame"]["Form"]["Input"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Input"];
             AnchorPoint = Vector2.new(1, 0);
             BackgroundColor3 = Color3.fromRGB(0, 125, 255);
             BorderPixelSize = 0;
@@ -239,7 +257,7 @@ do
 
         local DiscordButton = Utility:Instance("TextButton", {
             Name = "Discord";
-            Parent = Window["Frame"]["Form"]["Buttons"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Buttons"];
             BackgroundColor3 = Color3.fromRGB(85, 85, 255);
             BorderPixelSize = 0;
             Size = UDim2.fromOffset(0.5, 1);
@@ -252,7 +270,7 @@ do
 
         local GetKeyButton = Utility:Instance("TextButton", {
             Name = "GetKey";
-            Parent = Window["Frame"]["Form"]["Buttons"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Buttons"];
             BackgroundColor3 = Color3.fromRGB(64, 64, 64);
             BorderPixelSize = 0;
             Size = UDim2.fromOffset(0.5, 1);
@@ -265,7 +283,7 @@ do
 
         local HWIDRef = Utility:Instance("TextLabel", {
             Name = "HWIDRef";
-            Parent = Window["Frame"]["Form"]["Footer"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Footer"];
             BackgroundTransparency = 1;
             BorderPixelSize = 0;
             Size = UDim2.new(0, 200, 1, 0);
@@ -279,7 +297,7 @@ do
 
         local KeySysRef = Utility:Instance("TextLabel", {
             Name = "KeySysRef";
-            Parent = Window["Frame"]["Form"]["Footer"];
+            Parent = Window["Canvas"]["Frame"]["Form"]["Footer"];
             AnchorPoint = Vector2.new(1, 0);
             AutomaticSize = Enum.AutomaticSize.X;
             BackgroundTransparency = 1;
@@ -292,6 +310,12 @@ do
             TextColor3 = Color3.fromRGB(180, 180, 180);
             TextSize = 14;
         });
+
+        task.spawn(function()
+            TweenService:Create(Window["Canvas"], TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                Position = UDim2.fromScale(0.5, -0.5);
+            }):Play();
+        end);
 
         return {
             Window = Window;
